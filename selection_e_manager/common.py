@@ -17,7 +17,7 @@ def parse_passage(raw):
                       if isinstance(obj.get(k), str) and obj[k] in DIRECTIONS), None)
     if direction is None:
         return None
-    target = next((str(obj[k]) for k in ('track_id', 'target_id', 'id') if obj.get(k) is not None), None)
+    target = next((str(obj[k]) for k in ('object_id', 'track_id', 'target_id', 'id') if obj.get(k) is not None), None)
     return {'direction': direction, 'track_id': target, 'raw': obj}
 
 
